@@ -25,10 +25,10 @@ fi
 ln -sfn "$RELEASE_DIR" "$WEB_ROOT"
 ls -dt /var/www/releases/farm_fresh_* 2>/dev/null | tail -n +4 | xargs -r rm -rf
 
-echo "=== 2. Configuring Nginx on port ${PORT} and varnai.tech / varnai.in ==="
+echo "=== 2. Configuring Nginx on 127.0.0.1:${PORT} (internal-only for Cloudflare Tunnel) ==="
 cat > /etc/nginx/sites-available/varnai-farm-fresh <<NGINX
 server {
-    listen ${PORT};
+    listen 127.0.0.1:${PORT};
     server_name _;
 
     root /var/www/varnai-farm-fresh;
@@ -83,12 +83,6 @@ NGINX
 ln -sf /etc/nginx/sites-available/varnai-farm-fresh /etc/nginx/sites-enabled/varnai-farm-fresh
 nginx -t
 systemctl reload nginx
-
-if command -v ufw >/dev/null 2>&1; then
-    ufw allow 80/tcp || true
-    ufw allow 443/tcp || true
-    ufw allow "${PORT}/tcp" || true
-fi
 
 echo "=== 3. Verifying local Nginx response on port ${PORT} ==="
 curl -fsSI "http://127.0.0.1:${PORT}/" | head -n 5
