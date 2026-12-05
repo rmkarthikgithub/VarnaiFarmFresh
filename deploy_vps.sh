@@ -22,6 +22,15 @@ else
     exit 1
 fi
 
+if [ ! -f "$RELEASE_DIR/index.html" ]; then
+    echo "ERROR: $RELEASE_DIR/index.html not found after extraction!"
+    ls -la "$RELEASE_DIR"
+    exit 1
+fi
+
+chmod -R a+rX "$RELEASE_DIR"
+chown -R www-data:www-data "$RELEASE_DIR" 2>/dev/null || true
+
 if [ -d "$WEB_ROOT" ] && [ ! -L "$WEB_ROOT" ]; then
     rm -rf "$WEB_ROOT"
 fi
