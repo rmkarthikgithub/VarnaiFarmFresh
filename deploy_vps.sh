@@ -99,6 +99,12 @@ fi
 nginx -t
 systemctl restart nginx
 
+if command -v certbot >/dev/null 2>&1; then
+    echo "=== 2b. Ensuring HTTPS SSL certificates for varnai.tech and varnai.in ==="
+    certbot --nginx -d varnai.tech -d www.varnai.tech -d varnai.in -d www.varnai.in --non-interactive --agree-tos --register-unsafely-without-email --redirect || true
+    systemctl reload nginx
+fi
+
 echo "=== 3. Verifying local Nginx response on port ${PORT} ==="
 curl -fsSI "http://127.0.0.1:${PORT}/" | head -n 5
 echo "=== DONE: VarnaiFarmFresh is live on port ${PORT}! ==="
