@@ -101,7 +101,8 @@ systemctl restart nginx
 
 if command -v certbot >/dev/null 2>&1; then
     echo "=== 2b. Ensuring HTTPS SSL certificates for varnai.tech and varnai.in ==="
-    certbot --nginx -d varnai.tech -d www.varnai.tech -d varnai.in -d www.varnai.in --non-interactive --agree-tos --register-unsafely-without-email --redirect || true
+    certbot --nginx -d varnai.tech -d www.varnai.tech --non-interactive --agree-tos --register-unsafely-without-email --redirect || true
+    certbot --nginx -d varnai.in --non-interactive --agree-tos --register-unsafely-without-email --redirect || true
     systemctl reload nginx
 fi
 
