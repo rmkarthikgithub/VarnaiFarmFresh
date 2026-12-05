@@ -84,8 +84,11 @@ server {
 NGINX
 
 ln -sf /etc/nginx/sites-available/varnai-farm-fresh /etc/nginx/sites-enabled/varnai-farm-fresh
+if command -v docker >/dev/null 2>&1; then
+    docker rm -f varnai-farm-fresh 2>/dev/null || true
+fi
 nginx -t
-systemctl reload nginx
+systemctl restart nginx
 
 echo "=== 3. Verifying local Nginx response on port ${PORT} ==="
 curl -fsSI "http://127.0.0.1:${PORT}/" | head -n 5
