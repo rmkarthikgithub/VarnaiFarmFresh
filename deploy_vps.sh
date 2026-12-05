@@ -22,6 +22,9 @@ else
     exit 1
 fi
 
+if [ -d "$WEB_ROOT" ] && [ ! -L "$WEB_ROOT" ]; then
+    rm -rf "$WEB_ROOT"
+fi
 ln -sfn "$RELEASE_DIR" "$WEB_ROOT"
 ls -dt /var/www/releases/farm_fresh_* 2>/dev/null | tail -n +4 | xargs -r rm -rf
 
