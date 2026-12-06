@@ -1,0 +1,40 @@
+name: Deploy static site to Azure Web App - varnaifarmfresh
+
+on:
+  push:
+    branches:
+      - 'dev'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage static site files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path ./dist -Force | Out-Null
+          Get-ChildItem -Path . -Force | Where-Object {
+            $_.Name -notin @('.git', '.github', 'dist', 'deploy_vps.sh', 'varnai-farm-fresh.tar.gz')
+          } | Copy-Item -Destination ./dist -Recurse -Force
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_54EE88D359954C799787CD8CE451F123 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_3B1E35A2B6F5423EB7A1DD5A49DFA40B }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_C4EFFEC0D00F4595A858DE0B7D303856 }}
+
+      - name: Deploy to Azure Web App
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'varnaifarmfresh'
+          slot-name: 'Production'
+          package: ./dist
