@@ -1,0 +1,4 @@
+# Release tarballs & OS files
+*.tar.gz
+.DS_Store
+Thumbs.db
