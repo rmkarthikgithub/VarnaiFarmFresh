@@ -23,9 +23,9 @@
   - `fresh-cow-milk-coimbatore.html`
   - `a2-desi-cow-milk-coimbatore.html`
   - `buffalo-milk-coimbatore.html`
-- [ ] Consider 301 redirecting `varnai.tech` → `varnai.in` (while keeping `fresh.varnai.tech` separate for the customer app).
+- [ ] Consider 301 redirecting `varnai.tech` → `varnai.in` (while keeping `www.varnai.shop` separate for the customer app).
 
 ### Part B — Off-Site & AI Search Signals
-- [ ] **Google Business Profile:** Ensure exact NAP (`Varnai Farm Fresh Pvt. Ltd.`, `+91 97910 90949`), link `https://varnai.in/` and `https://fresh.varnai.tech/`, and collect 25+ Google reviews mentioning *"fresh cow milk"*, *"glass bottle"*, *"A2 milk"*, and Coimbatore area names.
+- [ ] **Google Business Profile:** Ensure exact NAP (`Varnai Farm Fresh Pvt. Ltd.`, `+91 97910 90949`), link `https://varnai.in/` and `https://www.varnai.shop/`, and collect 25+ Google reviews mentioning *"fresh cow milk"*, *"glass bottle"*, *"A2 milk"*, and Coimbatore area names.
 - [ ] **Local Directories:** Create/claim consistent profiles on **Justdial**, **Sulekha**, **IndiaMART**, and **TradeIndia** linking to `https://varnai.in/`.
 - [ ] **App & Social Signals:** Link `https://varnai.in/` on Google Play Store (when `VarnaiFresh` publishes), Instagram, Facebook, and YouTube Shorts.

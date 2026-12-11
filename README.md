@@ -1,6 +1,6 @@
 # Varnai Farm Fresh — Public Website (`varnai.in`)
 
-Static public marketing website for **Varnai Farm Fresh** (`Varnai Farm Fresh Pvt. Ltd.`, Coimbatore), linking customers to the **VarnaiFresh** customer portal (`https://fresh.varnai.tech`) and WhatsApp ordering.
+Static public marketing website for **Varnai Farm Fresh** (`Varnai Farm Fresh Pvt. Ltd.`, Coimbatore), linking customers to the **VarnaiFresh** customer portal (`https://www.varnai.shop`) and WhatsApp ordering.
 
 ## Structure
 - `index.html` — Main public landing page (`varnai.in`)
